@@ -1,0 +1,13 @@
+{
+  "eveniment": "AduceProgramul",
+  "la": "2026-12-09T19:49:10.850Z",
+  "platforma": "linux",
+  "loc": "/home/user/founderos-proba-delta",
+  "tinta": "/home/user/program-adus",
+  "ok": true,
+  "cod": 0,
+  "eroare": null,
+  "exista_deja": true,
+  "ms": 0,
+  "frana_exista": true
+}
