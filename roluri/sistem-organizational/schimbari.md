@@ -1,0 +1,11 @@
+# Ce s-a schimbat
+
+Ce privește organizația, scris la sursa pachetului de câte ori o versiune nouă aduce ceva de făcut aici: o regulă nouă, o carte schimbată, un formular cu altă formă. Cele mai noi sunt sus. Fiecare intrare spune, pe limba omului: ce s-a schimbat, de când și ce are de făcut organizația. Schimbările de formă ale pachetului (fișiere mutate, texte rescrise) nu sunt aici.
+
+Când harta spune că am schimbări necitite, urmez [îndrumarea schimbărilor](indrumari/schimbari.md).
+
+## 0.1.5, 1 decembrie 2026: procesele mele periodice le pornesc eu
+
+Până acum, procesele mele periodice (verificarea sistemului organizațional și sesiunea de Jurnal) rămâneau „în probă” după onboarding, așa că ceasul nu le rula: nici verificarea, nici pregătirea sesiunii de Jurnal. De acum le pornesc eu, la sfârșitul onboardingului, fiindcă doar citesc și propun.
+
+Ce fac aici: dacă onboardingul e încheiat (`onboarding: incheiat` în fișa mea) și procesele mele sunt încă `stare: proba`, le pun `stare: activ`, cu frecvența potrivită organizației (din `verificari.md`), și îi spun omului, în cuvinte simple, ce fac singur de acum și când, și că le vede pe pagina mea, la „Ce face”. Dacă onboardingul nu e încheiat, le pornesc la sfârșitul lui, ca în îndrumarea onboardingului. Un proces oprit de om (`niciodata`) rămâne oprit.

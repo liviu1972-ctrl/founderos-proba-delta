@@ -1,0 +1,37 @@
+{
+ "pachet": "sistem-organizational",
+ "versiune": "0.1.6",
+ "instalat": "2026-12-09",
+ "sursa": "../../program/sabloane/pachete/sistem-organizational",
+ "aducere_la_zi": true,
+ "formulare": [
+  "organizatia.md",
+  "biblioteca/semne.md",
+  "verificari.md"
+ ],
+ "formulare_puse": {
+  "roluri/sistem-organizational/biblioteca/semne.md": "6d89143d72dfd53d",
+  "roluri/sistem-organizational/organizatia.md": "154369731d977938",
+  "roluri/sistem-organizational/verificari.md": "0b3476f3fce49e7b"
+ },
+ "fisiere": {
+  "roluri/sistem-organizational/biblioteca/diagrama-procesului.md": "77b3b2a5f37ed4f3",
+  "roluri/sistem-organizational/biblioteca/metodologia.md": "444ec926c21161c7",
+  "roluri/sistem-organizational/cunoastere/obiectele-si-promisiunea.md": "5a47379924274963",
+  "roluri/sistem-organizational/cunoastere/puncte-slabe-si-goluri.md": "a77b5f0747b7f2fe",
+  "roluri/sistem-organizational/cunoastere/scrierea-proceselor.md": "fe6722167fb1efa8",
+  "roluri/sistem-organizational/cunoastere/sesiunea-de-jurnal-si-strategia.md": "d1d29a7140fd7ff2",
+  "roluri/sistem-organizational/cunoastere/sistem-organizational.md": "a45c9d127a6835fc",
+  "roluri/sistem-organizational/cunoastere/surse.md": "94dbe38652572830",
+  "roluri/sistem-organizational/fisa.md": "fde62f7297586cce",
+  "roluri/sistem-organizational/indrumari/biblioteca.md": "e52a80bd16133b7c",
+  "roluri/sistem-organizational/indrumari/onboarding.md": "56c4ad556cdda3f1",
+  "roluri/sistem-organizational/indrumari/schimbari.md": "42470aad0ea6255a",
+  "roluri/sistem-organizational/schimbari.md": "159cf77a034589e9",
+  "operational/procese/sistem-organizational-sesiune-jurnal/activitati/pregatire.md": "3058175e89941520",
+  "operational/procese/sistem-organizational-sesiune-jurnal/activitati/sesiunea.md": "5e53c9e9a7d10b88",
+  "operational/procese/sistem-organizational-sesiune-jurnal/proces.md": "34ee90d01574ef51",
+  "operational/procese/sistem-organizational-verificare-periodica/activitati/verificare.md": "f98f36a0f455ec3d",
+  "operational/procese/sistem-organizational-verificare-periodica/proces.md": "dbff409b5228af5c"
+ }
+}

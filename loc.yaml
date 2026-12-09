@@ -1,0 +1,5 @@
+id: delta
+nume: "Delta"
+fel: organizatie                 # personal | organizatie
+limba: ro
+admin_agenti: ilinca         # omul care are în grijă lucrul autonom al locului: ceasul și gazda (§8)
