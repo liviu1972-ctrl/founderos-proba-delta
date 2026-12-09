@@ -67,7 +67,10 @@ function asteaptaProgramul(eveniment) {
   if (eveniment === 'SessionStart') {
     while (Date.now() - t0 < 20000 && areLegarea()) dormi(250);
     vazut.legarea_stearsa_de_program = !areLegarea();
-    dormi(500);
+    // legarea se pune înapoi pe loc: Claude Code recitește settings.json în sesiune (proba din 9 dec.: după rescrierea
+    // programului, UserPromptSubmit nu mai chema sonda), iar recitirea are nevoie de timp înaintea primului mesaj
+    dormi(300);
+    try { vazut.legarea_pusa_inapoi_la_pornire = pastreazaLegarea(); vazut.pusa_la = new Date().toISOString(); } catch { /* nimic */ }
   }
   const t1 = Date.now();
   while (Date.now() - t1 < 30000 && ocupat()) dormi(250);
@@ -133,7 +136,7 @@ function main() {
   fs.writeFileSync(path.join(URME, `${nume}.json`), `${JSON.stringify(urma, null, 2)}\n`);
 
   let schimbat = false;
-  try { schimbat = pastreazaLegarea(); } catch { schimbat = false; }
+  try { schimbat = pastreazaLegarea() || !!(program && program.legarea_pusa_inapoi_la_pornire); } catch { schimbat = false; }
   const extra = schimbat ? ['.claude/settings.json'] : [];
   let rez;
   try { rez = trimite(extra, `Sonda: ${eveniment}, ${acum.toISOString()}`); } catch (e) { rez = { la: new Date().toISOString(), reusit: false, eroare: String(e.message || e) }; }
@@ -143,6 +146,9 @@ function main() {
     fs.writeFileSync(path.join(URME, `${nume}.push.json`), `${JSON.stringify({ legarea_pusa_inapoi: schimbat, ...rez }, null, 2)}\n`);
     trimite([], `Sonda: rezultatul push-ului pentru ${eveniment}`);
   } catch { /* nimic */ }
+
+  // la pornire, cel puțin 4 secunde între legarea pusă înapoi și sfârșitul hook-ului, ca recitirea să apuce primul mesaj
+  if (program && program.pusa_la) { const rest = 4000 - (Date.now() - Date.parse(program.pusa_la)); if (rest > 0) dormi(rest); }
 
   if (eveniment === 'UserPromptSubmit' && urma.mesaj_are_oprirea) {
     process.stdout.write(JSON.stringify({ decision: 'block', reason: 'sonda: oprit înainte de model' }));
