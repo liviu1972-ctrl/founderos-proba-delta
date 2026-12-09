@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/hook.js\" start"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/founderos.js\" hook start"
           }
         ]
       }
@@ -29,7 +29,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/hook.js\" end"
+            "timeout": 60,
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/founderos.js\" hook end"
           }
         ]
       }
@@ -39,8 +40,8 @@
         "hooks": [
           {
             "type": "command",
-            "timeout": 10,
-            "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/frana.js\""
+            "timeout": 30,
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/founderos.js\" hook frana"
           }
         ]
       }
@@ -53,7 +54,16 @@
             "type": "command",
             "timeout": 10,
             "onFailure": "block",
-            "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/paza-email.js\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/founderos.js\" hook paza-email"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/founderos.js\" hook paza-unelte"
           }
         ]
       }
