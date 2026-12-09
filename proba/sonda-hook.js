@@ -54,6 +54,27 @@ function pastreazaLegarea() {
   return schimbat;
 }
 
+const dormi = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const areLegarea = () => { try { return fs.readFileSync(SETARI, 'utf8').includes('proba/sonda-hook.js'); } catch { return false; } };
+const ocupat = () => ['index.lock', 'founderos-sync.lock'].some((f) => fs.existsSync(path.join(LOC, '.git', f)));
+
+// La pornire, hook-ul programului (care rulează în paralel cu sonda) întâi rescrie settings.json (`genereaza`), apoi
+// sincronizează. Sonda așteaptă să treacă amândouă: altfel ar pune legarea înapoi înainte de rescriere și ar ciocni
+// Git-ul programului (`.git/index.lock`, proba locală din 9 dec.). → ce a văzut, pentru urmă.
+function asteaptaProgramul(eveniment) {
+  const t0 = Date.now();
+  const vazut = { legarea_stearsa_de_program: null, asteptat_ms: 0 };
+  if (eveniment === 'SessionStart') {
+    while (Date.now() - t0 < 20000 && areLegarea()) dormi(250);
+    vazut.legarea_stearsa_de_program = !areLegarea();
+    dormi(500);
+  }
+  const t1 = Date.now();
+  while (Date.now() - t1 < 30000 && ocupat()) dormi(250);
+  vazut.asteptat_ms = Date.now() - t0;
+  return vazut;
+}
+
 function trimite(caiExtra, mesaj) {
   const pasi = [];
   const add = git(['add', '--', 'proba/urme', ...caiExtra]);
@@ -76,6 +97,8 @@ function trimite(caiExtra, mesaj) {
 
 function main() {
   const intrare = citesteIntrarea();
+  // UserPromptSubmit nu așteaptă: mesajul trebuie oprit sau lăsat să treacă repede
+  const program = eveniment === 'UserPromptSubmit' ? null : asteaptaProgramul(eveniment);
   const acum = new Date();
   const timp = acum.toISOString().replace(/[:.]/g, '-');
   const nume = `${eveniment}-${timp}-${process.pid}`;
@@ -103,6 +126,7 @@ function main() {
     platforma: os.platform(),
     masina: os.hostname(),
     node: process.version,
+    asteptarea_programului: program,
     push_anterior: anterior,
   };
   fs.mkdirSync(URME, { recursive: true });
