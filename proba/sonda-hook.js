@@ -72,8 +72,12 @@ function asteaptaProgramul(eveniment) {
     dormi(300);
     try { vazut.legarea_pusa_inapoi_la_pornire = pastreazaLegarea(); vazut.pusa_la = new Date().toISOString(); } catch { /* nimic */ }
   }
+  // la sfârșit, programul salvează conversația dintr-un proces desprins, pornit de hook-ul lui: sonda îl lasă să
+  // înceapă și să termine, altfel îi ia `.git/index.lock` și conversația rămâne nesalvată (proba din 9 dec.)
+  if (eveniment === 'SessionEnd') dormi(4000);
   const t1 = Date.now();
-  while (Date.now() - t1 < 30000 && ocupat()) dormi(250);
+  while (Date.now() - t1 < 60000 && ocupat()) dormi(250);
+  if (eveniment === 'SessionEnd') dormi(1000);
   vazut.asteptat_ms = Date.now() - t0;
   return vazut;
 }
