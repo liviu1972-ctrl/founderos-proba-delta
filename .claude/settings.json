@@ -22,6 +22,15 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/hook.js\" start"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 90,
+            "command": "node \"$CLAUDE_PROJECT_DIR/proba/sonda-hook.js\" SessionStart"
+          }
+        ]
       }
     ],
     "SessionEnd": [
@@ -30,6 +39,15 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/hook.js\" end"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 90,
+            "command": "node \"$CLAUDE_PROJECT_DIR/proba/sonda-hook.js\" SessionEnd"
           }
         ]
       }
@@ -41,6 +59,15 @@
             "type": "command",
             "timeout": 10,
             "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/frana.js\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 90,
+            "command": "node \"$CLAUDE_PROJECT_DIR/proba/sonda-hook.js\" UserPromptSubmit"
           }
         ]
       }
