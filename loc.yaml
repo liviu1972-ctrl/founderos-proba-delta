@@ -4,4 +4,4 @@ fel: organizatie                 # personal | organizatie
 limba: ro
 admin_agenti: ilinca         # omul care are în grijă lucrul autonom al locului: ceasul și gazda (§8)
 responsabil: om:ilinca         # responsabilul organizației, fondatorul
-ceas_in_cloud: da               # ceasul din cloud bate pentru acest loc (§8)
+ceas_in_cloud: da
