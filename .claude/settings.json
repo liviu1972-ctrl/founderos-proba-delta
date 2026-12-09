@@ -19,25 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "timeout": 90,
-            "command": "node \"$CLAUDE_PROJECT_DIR/proba/aduce-programul.js\""
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/hook.js\" start"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "timeout": 90,
-            "command": "node \"$CLAUDE_PROJECT_DIR/proba/sonda-hook.js\" SessionStart"
           }
         ]
       }
@@ -48,15 +30,6 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/hook.js\" end"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "timeout": 90,
-            "command": "node \"$CLAUDE_PROJECT_DIR/proba/sonda-hook.js\" SessionEnd"
           }
         ]
       }
@@ -70,27 +43,9 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/frana.js\""
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "timeout": 90,
-            "command": "node \"$CLAUDE_PROJECT_DIR/proba/sonda-hook.js\" UserPromptSubmit"
-          }
-        ]
       }
     ],
     "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "timeout": 10,
-            "command": "node \"$CLAUDE_PROJECT_DIR/proba/unelte-hook.js\""
-          }
-        ]
-      },
       {
         "matcher": "^mcp__.*__(forward|reply|send_message|execute_operation)$",
         "hooks": [
