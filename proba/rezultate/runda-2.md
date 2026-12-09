@@ -78,4 +78,4 @@ Programul a fost adus la pornire (~1,1 s), iar a doua pornire l-a găsit deja ac
 
 ## Pasul 6
 
-Commit pe HEAD detașat și `git push origin HEAD:main`; rezultatul e trecut mai jos, după încercare.
+Commit pe HEAD detașat și `git push origin HEAD:main`: a mers din prima (`212017b..4576239  HEAD -> main`, cod 0), fără fetch/merge. Rândul acesta a plecat într-un al doilea commit, cu aceeași comandă.
