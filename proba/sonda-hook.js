@@ -125,6 +125,12 @@ function main() {
     cwd: intrare.cwd || null,
     cwd_proces: process.cwd(),
     claude_project_dir_setat: !!process.env.CLAUDE_PROJECT_DIR,
+    // o cale, nu un secret: arată dacă hook-urile programului (`$CLAUDE_PROJECT_DIR/../program/…`, în organizații
+    // `../../program`) se găsesc din folderul pe care îl dă platforma
+    claude_project_dir: process.env.CLAUDE_PROJECT_DIR || null,
+    program_din_project_dir: process.env.CLAUDE_PROJECT_DIR ? Object.fromEntries(['..', '../..'].map((u) => [`${u}/program`, fs.existsSync(path.resolve(process.env.CLAUDE_PROJECT_DIR, u, 'program', 'ceas.js'))])) : null,
+    folderul_real_al_locului: (() => { try { return fs.realpathSync(LOC); } catch { return null; } })(),
+    pwd_din_mediu_e_setat: !!process.env.PWD,
     loc: { folder: LOC, nume_folder: path.basename(LOC), id: idLoc },
     transcriere: tp ? { cale: tp, folder: path.dirname(tp), exista: fs.existsSync(tp) } : null,
     mesaj_are_oprirea: eveniment === 'UserPromptSubmit' ? String(intrare.prompt || '').includes('SONDA-OPRESTE') : null,
