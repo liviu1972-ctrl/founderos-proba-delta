@@ -19,6 +19,15 @@
         "hooks": [
           {
             "type": "command",
+            "timeout": 90,
+            "command": "node \"$CLAUDE_PROJECT_DIR/proba/aduce-programul.js\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/../../program/adaptoare/claude/hook.js\" start"
           }
         ]
